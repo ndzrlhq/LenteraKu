@@ -1,52 +1,168 @@
 <!doctype html>
-<html lang="id">
+<html lang="id" data-theme="clay">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Habit Tracker PWA</title>
+    <title>UI Style Previewer — 7 Themes</title>
   </head>
   <body>
-    <main id="app" class="container">
-      <header class="header">
-        <div>
-          <h1>Habit Tracker</h1>
-          <p id="today-date" class="subtitle"></p>
+    <div class="app-shell">
+      <!-- SIDEBAR NAVIGASI -->
+      <aside id="sidebar" class="sidebar">
+        <div class="sidebar-brand">
+          <h2>🎨 UI Previewer</h2>
+          <span class="badge-pill">v1.0</span>
         </div>
-
-        <select id="theme-select" class="theme-select" aria-label="Pilih Tema Tampilan">
-          <option value="clay">🧸 Claymorphism</option>
-          <option value="handdrawn">✏️ Hand-Drawn</option>
-          <option value="bauhaus">🟥 Bauhaus</option>
-          <option value="aurora">🌌 Aurora</option>
-          <option value="kawaii">🎀 Pastel Kawaii</option>
-          <option value="flat">📄 Minimalist Flat</option>
-          <option value="glass">🧊 Glassmorphism</option>
-        </select>
-
-      </header>
-
-      <section class="summary-card">
-        <div class="summary-text">
-          <span>Progres Hari Ini</span>
-          <strong id="progress-label">0 / 0 (0%)</strong>
+        <nav class="sidebar-nav">
+          <a href="#buttons" class="nav-item active">🔘 Buttons</a>
+          <a href="#cards" class="nav-item">🃏 Cards</a>
+          <a href="#forms" class="nav-item">📝 Inputs & Dropdown</a>
+          <a href="#switches" class="nav-item">🎚️ Switch & Progress</a>
+          <a href="#feedback" class="nav-item">⚡ Feedback Anim</a>
+        </nav>
+        <div class="sidebar-footer">
+          <label for="theme-select" class="label-sm">Pilih Tema Aktif:</label>
+          <select id="theme-select" class="theme-select">
+            <option value="clay">🧸 Claymorphism</option>
+            <option value="handdrawn">✏️ Hand-Drawn</option>
+            <option value="bauhaus">🟥 Bauhaus</option>
+            <option value="aurora">🌌 Aurora</option>
+            <option value="kawaii">🎀 Pastel Kawaii</option>
+            <option value="glass">🧊 Glassmorphism</option>
+            <option value="flat">📄 Minimalist Flat</option>
+          </select>
         </div>
-        <div class="progress-track">
-          <div id="progress-fill" class="progress-fill"></div>
-        </div>
-      </section>
+      </aside>
 
-      <section id="habit-list" class="habit-list"></section>
+      <!-- KONTEN UTAMA -->
+      <main class="main-content">
+        <header class="topbar">
+          <button id="menu-toggle-btn" class="btn btn-secondary btn-icon" type="button">☰</button>
+          <div>
+            <h1>Katalog Komponen UI</h1>
+            <p class="subtitle">Uji micro-animation, feedback, dan state di 7 tema</p>
+          </div>
+        </header>
 
-      <form id="add-habit-form" class="add-form">
-        <input
-          type="text"
-          id="habit-name-input"
-          placeholder="Tambah kebiasaan baru..."
-          required
-        />
-        <button type="submit">+ Tambah</button>
-      </form>
-    </main>
+        <!-- SECTION 1: BUTTONS -->
+        <section id="buttons" class="preview-section">
+          <h3>Buttons & States</h3>
+          <div class="component-grid">
+            <button class="btn btn-primary" type="button">Primary</button>
+            <button class="btn btn-secondary" type="button">Secondary</button>
+            <button class="btn btn-success" type="button">Success</button>
+            <button class="btn btn-primary is-loading" type="button">
+              <span class="spinner"></span> Loading...
+            </button>
+            <button class="btn btn-secondary" type="button" disabled>Disabled</button>
+          </div>
+        </section>
+
+        <!-- SECTION 2: CARDS -->
+        <section id="cards" class="preview-section">
+          <h3>Cards & Interactive States</h3>
+          <div class="cards-grid">
+            <article class="card">
+              <div class="card-icon">📦</div>
+              <h4>Standard Card</h4>
+              <p class="subtitle">Kartu statis untuk menampilkan ringkasan informasi.</p>
+            </article>
+            <article id="interactive-card" class="card card-interactive">
+              <div class="card-icon">✨</div>
+              <h4>Interactive Card</h4>
+              <p class="subtitle">Klik saya untuk mengubah state terpilih (Active/Done).</p>
+            </article>
+            <article class="card done">
+              <div class="card-icon">✅</div>
+              <h4>Done / Selected State</h4>
+              <p class="subtitle">Contoh tampilan kartu saat status tugas telah tuntas.</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- SECTION 3: TEXT INPUT & DROPDOWN -->
+        <section id="forms" class="preview-section">
+          <h3>Text Input & Dropdown States</h3>
+          <div class="forms-grid">
+            <div class="form-group">
+              <label>Default Input</label>
+              <input type="text" class="input-field" placeholder="Ketik sesuatu di sini..." />
+            </div>
+            <div class="form-group">
+              <label>Success State</label>
+              <input type="text" class="input-field is-success" value="Username tersedia!" readonly />
+            </div>
+            <div class="form-group">
+              <label>Error State (Klik tombol di bawah untuk efek shake)</label>
+              <input id="error-input" type="text" class="input-field is-error" value="Format tidak valid" />
+            </div>
+            <div class="form-group">
+              <label>Disabled Input</label>
+              <input type="text" class="input-field" value="Tidak bisa diubah" disabled />
+            </div>
+            <div class="form-group">
+              <label>Dropdown Select</label>
+              <select class="input-field">
+                <option>Pilihan Pertama</option>
+                <option>Pilihan Kedua</option>
+                <option>Pilihan Ketiga</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 4: SWITCH & PROGRESS -->
+        <section id="switches" class="preview-section">
+          <h3>Switch Toggle & Progress Bar</h3>
+          <div class="component-grid align-center">
+            <label class="switch">
+              <input type="checkbox" checked />
+              <span class="slider"></span>
+              <span class="switch-label">Notifikasi (ON)</span>
+            </label>
+            <label class="switch">
+              <input type="checkbox" />
+              <span class="slider"></span>
+              <span class="switch-label">Mode Senyap (OFF)</span>
+            </label>
+            <label class="switch is-disabled">
+              <input type="checkbox" disabled />
+              <span class="slider"></span>
+              <span class="switch-label">Disabled</span>
+            </label>
+          </div>
+          <div class="progress-wrapper">
+            <div class="summary-text">
+              <span>Simulasi Progress Bar</span>
+              <strong id="progress-label">60%</strong>
+            </div>
+            <div class="progress-track">
+              <div id="progress-fill" class="progress-fill" style="width: 60%"></div>
+            </div>
+            <button id="random-progress-btn" class="btn btn-secondary btn-sm" type="button">
+              Acak Nilai Progres
+            </button>
+          </div>
+        </section>
+
+        <!-- SECTION 5: FEEDBACK ANIMATIONS -->
+        <section id="feedback" class="preview-section">
+          <h3>Feedback Animations</h3>
+          <div class="component-grid">
+            <button id="trigger-toast-btn" class="btn btn-success" type="button">
+              🔔 Tampilkan Toast Sukses
+            </button>
+            <button id="trigger-shake-btn" class="btn btn-primary" type="button">
+              ⚠️ Uji Animasi Error Shake
+            </button>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- WADAH TOAST NOTIFICATION -->
+    <div id="toast-container" class="toast-container"></div>
+
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>
