@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Habit Tracker PWA</title>
+  </head>
+  <body>
+    <main id="app" class="container">
+      <header class="header">
+        <div>
+          <h1>Habit Tracker</h1>
+          <p id="today-date" class="subtitle"></p>
+        </div>
+
+        <select id="theme-select" class="theme-select" aria-label="Pilih Tema Tampilan">
+          <option value="clay">🧸 Claymorphism</option>
+          <option value="handdrawn">✏️ Hand-Drawn</option>
+          <option value="bauhaus">🟥 Bauhaus</option>
+          <option value="aurora">🌌 Aurora</option>
+          <option value="kawaii">🎀 Pastel Kawaii</option>
+          <option value="flat">📄 Minimalist Flat</option>
+          <option value="glass">🧊 Glassmorphism</option>
+        </select>
+
+      </header>
+
+      <section class="summary-card">
+        <div class="summary-text">
+          <span>Progres Hari Ini</span>
+          <strong id="progress-label">0 / 0 (0%)</strong>
+        </div>
+        <div class="progress-track">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+      </section>
+
+      <section id="habit-list" class="habit-list"></section>
+
+      <form id="add-habit-form" class="add-form">
+        <input
+          type="text"
+          id="habit-name-input"
+          placeholder="Tambah kebiasaan baru..."
+          required
+        />
+        <button type="submit">+ Tambah</button>
+      </form>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

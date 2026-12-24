@@ -1,0 +1,219 @@
+/* ==========================================================
+   1. TEMA CLAYMORPHISM (Default)
+   ========================================================== */
+:root,
+[data-theme="clay"] {
+  --bg: #e0f2fe;
+  --surface: #ffffff;
+  --primary: #3b82f6;
+  --success: #22c55e;
+  --success-bg: #dcfce7;
+  --text: #1e293b;
+  --muted: #64748b;
+
+  --radius-card: 24px;
+  --radius-summary: 26px;
+  --radius-input: 20px;
+  --border-card: 0px solid transparent;
+  --border-done: 0px solid transparent;
+
+  --shadow-card:
+    8px 10px 20px rgba(15, 23, 42, 0.08),
+    inset -6px -6px 12px rgba(148, 163, 184, 0.2),
+    inset 6px 6px 12px rgba(255, 255, 255, 0.9);
+  --shadow-pressed:
+    3px 4px 10px rgba(15, 23, 42, 0.06),
+    inset 4px 4px 8px rgba(148, 163, 184, 0.25),
+    inset -4px -4px 8px rgba(255, 255, 255, 0.8);
+  --shadow-done:
+    6px 8px 16px rgba(22, 163, 74, 0.15),
+    inset -5px -5px 10px rgba(22, 163, 74, 0.15),
+    inset 5px 5px 10px rgba(255, 255, 255, 0.85);
+  --shadow-input:
+    inset 4px 4px 8px rgba(148, 163, 184, 0.22),
+    inset -4px -4px 8px rgba(255, 255, 255, 0.9);
+  --shadow-btn:
+    6px 8px 14px rgba(59, 130, 246, 0.3),
+    inset -4px -4px 8px rgba(29, 78, 216, 0.35),
+    inset 4px 4px 8px rgba(255, 255, 255, 0.4);
+  --track-bg: #e2e8f0;
+  --track-shadow: inset 3px 3px 6px rgba(15, 23, 42, 0.1), inset -2px -2px 5px rgba(255, 255, 255, 0.7);
+  --icon-bg: #f1f5f9;
+  --icon-done-bg: #bbf7d0;
+}
+
+/* ==========================================================
+   2. TEMA HAND-DRAWN (Sketsa Kertas & Tinta)
+   ========================================================== */
+[data-theme="handdrawn"] {
+  --bg: #fffbeb;
+  --surface: #ffffff;
+  --primary: #ea580c;
+  --success: #15803d;
+  --success-bg: #ecfccb;
+  --text: #292524;
+  --muted: #57534e;
+
+  /* Sudut sedikit organik menyerupai gambar tangan */
+  --radius-card: 18px 22px 16px 24px / 22px 16px 24px 18px;
+  --radius-summary: 20px 14px 22px 16px;
+  --radius-input: 14px 18px 12px 16px;
+  --border-card: 2.5px solid #292524;
+  --border-done: 2.5px solid #15803d;
+
+  --shadow-card: 4px 4px 0px #292524;
+  --shadow-pressed: 1px 1px 0px #292524;
+  --shadow-done: 4px 4px 0px #15803d;
+  --shadow-input: 2px 2px 0px #292524;
+  --shadow-btn: 3px 3px 0px #292524;
+  --track-bg: #fef3c7;
+  --track-shadow: inset 0 0 0 1.5px #292524;
+  --icon-bg: #fef3c7;
+  --icon-done-bg: #d9f99d;
+}
+
+/* ==========================================================
+   3. TEMA BAUHAUS (Geometris Tegas & Warna Primer)
+   ========================================================== */
+[data-theme="bauhaus"] {
+  --bg: #f4f1ea;
+  --surface: #ffffff;
+  --primary: #e63946;        /* Merah primer Bauhaus */
+  --success: #1d3557;        /* Biru tua Bauhaus */
+  --success-bg: #ffd166;     /* Kuning primer Bauhaus saat selesai */
+  --text: #111111;
+  --muted: #444444;
+
+  /* Sudut tajam geometris */
+  --radius-card: 0px;
+  --radius-summary: 0px;
+  --radius-input: 0px;
+  --border-card: 3px solid #111111;
+  --border-done: 3px solid #111111;
+
+  --shadow-card: 6px 6px 0px #111111;
+  --shadow-pressed: 2px 2px 0px #111111;
+  --shadow-done: 6px 6px 0px #1d3557;
+  --shadow-input: none;
+  --shadow-btn: 4px 4px 0px #111111;
+  --track-bg: #e5e5e5;
+  --track-shadow: inset 0 0 0 2px #111111;
+  --icon-bg: #ffd166;
+  --icon-done-bg: #ffffff;
+}
+
+/* ==========================================================
+   4. TEMA AURORA GRADIENT (Cahaya Malam Modern)
+   ========================================================== */
+[data-theme="aurora"] {
+  --bg: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #064e3b 100%);
+  --surface: rgba(30, 41, 59, 0.72);
+  --primary: #38bdf8;
+  --success: #34d399;
+  --success-bg: rgba(16, 185, 129, 0.22);
+  --text: #f8fafc;
+  --muted: #cbd5e1;
+
+  --radius-card: 20px;
+  --radius-summary: 22px;
+  --radius-input: 14px;
+  --border-card: 1px solid rgba(255, 255, 255, 0.14);
+  --border-done: 1px solid rgba(52, 211, 153, 0.5);
+
+  --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.35);
+  --shadow-pressed: 0 2px 12px rgba(0, 0, 0, 0.45);
+  --shadow-done: 0 8px 24px rgba(16, 185, 129, 0.2);
+  --shadow-input: inset 0 2px 6px rgba(0, 0, 0, 0.25);
+  --shadow-btn: 0 4px 16px rgba(56, 189, 248, 0.4);
+  --track-bg: rgba(255, 255, 255, 0.12);
+  --track-shadow: none;
+  --icon-bg: rgba(255, 255, 255, 0.08);
+  --icon-done-bg: rgba(52, 211, 153, 0.25);
+}
+
+/* ==========================================================
+   5. TEMA GLASSMORPHISM PASTEL KAWAII
+   ========================================================== */
+[data-theme="kawaii"] {
+  --bg: linear-gradient(135deg, #fce7f3 0%, #e0e7ff 50%, #dcfce7 100%);
+  --surface: rgba(255, 255, 255, 0.65);
+  --primary: #ec4899;        /* Pink pastel ceria */
+  --success: #10b981;
+  --success-bg: rgba(209, 250, 229, 0.78);
+  --text: #4c1d95;           /* Ungu tua lembut */
+  --muted: #7c3aed;
+
+  --radius-card: 28px;
+  --radius-summary: 28px;
+  --radius-input: 22px;
+  --border-card: 1.5px solid rgba(255, 255, 255, 0.85);
+  --border-done: 1.5px solid rgba(255, 255, 255, 0.95);
+
+  --shadow-card: 0 8px 24px rgba(167, 139, 250, 0.22);
+  --shadow-pressed: 0 4px 12px rgba(167, 139, 250, 0.18);
+  --shadow-done: 0 8px 24px rgba(16, 185, 129, 0.18);
+  --shadow-input: inset 0 2px 6px rgba(167, 139, 250, 0.15);
+  --shadow-btn: 0 6px 16px rgba(236, 72, 153, 0.35);
+  --track-bg: rgba(255, 255, 255, 0.55);
+  --track-shadow: none;
+  --icon-bg: rgba(255, 255, 255, 0.75);
+  --icon-done-bg: rgba(255, 255, 255, 0.9);
+}
+
+/* ==========================================================
+   6. TEMA MINIMALIST FLAT
+   ========================================================== */
+[data-theme="flat"] {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --primary: #0f172a;
+  --success: #16a34a;
+  --success-bg: #f0fdf4;
+  --text: #0f172a;
+  --muted: #64748b;
+
+  --radius-card: 12px;
+  --radius-summary: 12px;
+  --radius-input: 10px;
+  --border-card: 1px solid #e2e8f0;
+  --border-done: 1px solid #16a34a;
+
+  --shadow-card: none;
+  --shadow-pressed: none;
+  --shadow-done: none;
+  --shadow-input: none;
+  --shadow-btn: none;
+  --track-bg: #e2e8f0;
+  --track-shadow: none;
+  --icon-bg: #f8fafc;
+  --icon-done-bg: #dcfce7;
+}
+
+/* ==========================================================
+   7. TEMA GLASSMORPHISM (Kaca Buram Modern & Jernih)
+   ========================================================== */
+[data-theme="glass"] {
+  --bg: linear-gradient(135deg, #c7d2fe 0%, #bae6fd 50%, #e0f2fe 100%);
+  --surface: rgba(255, 255, 255, 0.45);
+  --primary: #2563eb;
+  --success: #059669;
+  --success-bg: rgba(209, 250, 229, 0.6);
+  --text: #0f172a;
+  --muted: #475569;
+
+  --radius-card: 20px;
+  --radius-summary: 22px;
+  --radius-input: 14px;
+  --border-card: 1px solid rgba(255, 255, 255, 0.75);
+  --border-done: 1px solid rgba(16, 185, 129, 0.45);
+
+  --shadow-card: 0 8px 32px rgba(31, 38, 135, 0.1);
+  --shadow-pressed: 0 4px 16px rgba(31, 38, 135, 0.15);
+  --shadow-done: 0 8px 24px rgba(16, 185, 129, 0.12);
+  --shadow-input: inset 0 2px 4px rgba(255, 255, 255, 0.4);
+  --shadow-btn: 0 4px 14px rgba(37, 99, 235, 0.3);
+  --track-bg: rgba(255, 255, 255, 0.45);
+  --track-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.08);
+  --icon-bg: rgba(255, 255, 255, 0.55);
+  --icon-done-bg: rgba(167, 243, 208, 0.7);
+}
