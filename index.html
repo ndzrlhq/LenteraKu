@@ -11,36 +11,40 @@
       <aside id="sidebar" class="sidebar">
         <div class="sidebar-brand">
           <h2>🎨 UI Previewer</h2>
-          <span class="badge-pill">v1.0</span>
+          <span class="badge-pill">v1.1</span>
         </div>
         <nav class="sidebar-nav">
           <a href="#buttons" class="nav-item active">🔘 Buttons</a>
           <a href="#cards" class="nav-item">🃏 Cards</a>
           <a href="#forms" class="nav-item">📝 Inputs & Dropdown</a>
           <a href="#switches" class="nav-item">🎚️ Switch & Progress</a>
+          <a href="#tabs" class="nav-item">📑 Tab Navigation</a>
+          <a href="#modals" class="nav-item">🪟 Modal Dialog</a>
           <a href="#feedback" class="nav-item">⚡ Feedback Anim</a>
         </nav>
-        <div class="sidebar-footer">
-          <label for="theme-select" class="label-sm">Pilih Tema Aktif:</label>
-          <select id="theme-select" class="theme-select">
-            <option value="clay">🧸 Claymorphism</option>
-            <option value="handdrawn">✏️ Hand-Drawn</option>
-            <option value="bauhaus">🟥 Bauhaus</option>
-            <option value="aurora">🌌 Aurora</option>
-            <option value="kawaii">🎀 Pastel Kawaii</option>
-            <option value="glass">🧊 Glassmorphism</option>
-            <option value="flat">📄 Minimalist Flat</option>
-          </select>
-        </div>
       </aside>
 
       <!-- KONTEN UTAMA -->
       <main class="main-content">
         <header class="topbar">
-          <button id="menu-toggle-btn" class="btn btn-secondary btn-icon" type="button">☰</button>
-          <div>
-            <h1>Katalog Komponen UI</h1>
-            <p class="subtitle">Uji micro-animation, feedback, dan state di 7 tema</p>
+          <div class="topbar-left">
+            <button id="menu-toggle-btn" class="btn btn-secondary btn-icon" type="button">☰</button>
+            <div>
+              <h1>Katalog Komponen UI</h1>
+              <p class="subtitle">Uji micro-animation, feedback, dan state di 7 tema</p>
+            </div>
+          </div>
+          <!-- PEMILIH TEMA SELALU TERLIHAT DI TOPBAR -->
+          <div class="topbar-right">
+            <select id="theme-select" class="theme-select" aria-label="Pilih Tema">
+              <option value="clay">🧸 Claymorphism</option>
+              <option value="handdrawn">✏️ Hand-Drawn</option>
+              <option value="bauhaus">🟥 Bauhaus</option>
+              <option value="aurora">🌌 Aurora</option>
+              <option value="kawaii">🎀 Pastel Kawaii</option>
+              <option value="glass">🧊 Glassmorphism</option>
+              <option value="flat">📄 Minimalist Flat</option>
+            </select>
           </div>
         </header>
 
@@ -93,7 +97,7 @@
               <input type="text" class="input-field is-success" value="Username tersedia!" readonly />
             </div>
             <div class="form-group">
-              <label>Error State (Klik tombol di bawah untuk efek shake)</label>
+              <label>Error State</label>
               <input id="error-input" type="text" class="input-field is-error" value="Format tidak valid" />
             </div>
             <div class="form-group">
@@ -145,7 +149,38 @@
           </div>
         </section>
 
-        <!-- SECTION 5: FEEDBACK ANIMATIONS -->
+        <!-- SECTION 5: TAB NAVIGATION -->
+        <section id="tabs" class="preview-section">
+          <h3>Tab Navigation</h3>
+          <div class="tabs-bar" role="tablist">
+            <button class="tab-btn active" data-tab="tab-overview" type="button">Ringkasan</button>
+            <button class="tab-btn" data-tab="tab-specs" type="button">Detail Teknis</button>
+            <button class="tab-btn" data-tab="tab-history" type="button">Riwayat</button>
+          </div>
+          <div class="tab-panels">
+            <div id="tab-overview" class="tab-panel active">
+              <p class="subtitle">Ini adalah konten pada tab <strong>Ringkasan</strong>. Perhatikan bagaimana bentuk tombol tab berubah mengikuti tema aktif.</p>
+            </div>
+            <div id="tab-specs" class="tab-panel">
+              <p class="subtitle">Konten tab <strong>Detail Teknis</strong> menampilkan spesifikasi komponen yang memakai variabel dari <code>theme.css</code>.</p>
+            </div>
+            <div id="tab-history" class="tab-panel">
+              <p class="subtitle">Konten tab <strong>Riwayat</strong> mencatat seluruh perubahan versi antarmuka.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 6: MODAL DIALOG -->
+        <section id="modals" class="preview-section">
+          <h3>Modal / Pop-up Dialog</h3>
+          <div class="component-grid">
+            <button id="open-modal-btn" class="btn btn-primary" type="button">
+              🪟 Buka Modal Dialog
+            </button>
+          </div>
+        </section>
+
+        <!-- SECTION 7: FEEDBACK ANIMATIONS -->
         <section id="feedback" class="preview-section">
           <h3>Feedback Animations</h3>
           <div class="component-grid">
@@ -158,6 +193,25 @@
           </div>
         </section>
       </main>
+    </div>
+
+    <!-- MODAL OVERLAY -->
+    <div id="demo-modal" class="modal-overlay" aria-hidden="true">
+      <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-header">
+          <h3 id="modal-title">✨ Konfirmasi Aksi</h3>
+          <button id="close-modal-btn" class="modal-close" type="button" aria-label="Tutup">&times;</button>
+        </div>
+        <div class="modal-body">
+          <p class="subtitle">
+            Ini adalah contoh komponen <strong>Modal / Pop-up Dialog</strong>. Anda bisa menutupnya dengan menekan tombol di bawah, ikon silang, area gelap di luar kotak, atau tombol <code>Esc</code> di keyboard.
+          </p>
+        </div>
+        <div class="modal-footer">
+          <button id="cancel-modal-btn" class="btn btn-secondary" type="button">Batal</button>
+          <button id="confirm-modal-btn" class="btn btn-primary" type="button">Ya, Mengerti</button>
+        </div>
+      </div>
     </div>
 
     <!-- WADAH TOAST NOTIFICATION -->
